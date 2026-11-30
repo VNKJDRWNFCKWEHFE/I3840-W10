@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我選了冰箱：三輪整理｜W10 動畫簡報</title>
+<link rel="stylesheet" href="reveal/dist/reveal.css">
+<style>
+  :root{
+    --paper:#EDF0F1; --ink:#0E1A1F; --acc:#0C6B68; --dim:#4E6167;
+    --panel:#F7F9F9; --stamp:#B23A2E;
+  }
+  html,body{ background:var(--paper); margin:0; }
+  .reveal{ font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif; color:var(--ink); }
+
+  .reveal .slides > section.pg{
+    display:flex !important; flex-direction:column;
+    height:900px !important; box-sizing:border-box;
+    padding:52px 104px 40px; text-align:left; background:var(--paper);
+  }
+  .hd{ display:flex; justify-content:space-between; align-items:baseline;
+       border-bottom:2px solid var(--ink); padding-bottom:14px; flex:0 0 auto; }
+  .tag{ font-size:35px; letter-spacing:.12em; color:var(--acc); font-weight:700; }
+  .pno{ font-size:35px; color:var(--dim); letter-spacing:.08em; }
+  .main{ flex:1 1 auto; display:flex; flex-direction:column; justify-content:center; min-height:0; }
+  .ft{ flex:0 0 auto; border-top:2px solid var(--ink); padding-top:12px; display:flex;
+       justify-content:space-between; font-size:35px; color:var(--dim); }
+
+  h1.t{ font-size:70px; line-height:1.2; font-weight:800; letter-spacing:-.01em; margin:0; }
+  .lbl{ font-size:35px; font-weight:700; color:var(--acc); letter-spacing:.05em; margin:0; }
+  .note{ font-size:35px; color:var(--dim); line-height:1.5; margin:0; }
+  .mark{ color:var(--acc); font-weight:800; }
+
+  .who{ font-size:48px; line-height:1.45; color:var(--dim); margin:0; font-weight:500; }
+  .task{ display:block; margin-top:10px; font-size:38px; line-height:1.4; color:var(--ink); font-weight:600; }
+  .hero{ font-size:132px; line-height:1.05; font-weight:800; letter-spacing:-.03em; margin:0; }
+  .why{ font-size:44px; line-height:1.55; margin:0; }
+  .hl{ background:linear-gradient(transparent 60%, rgba(12,107,104,.24) 60%); font-weight:700; }
+
+  .art{ width:240px; color:var(--ink); flex:0 0 auto; }
+  .art svg{ width:100%; height:auto; display:block; }
+  .cool{ animation:cool 3.8s ease-in-out infinite; }
+  @keyframes cool{ 0%,100%{opacity:.2; transform:translateX(0);} 50%{opacity:.8; transform:translateX(6px);} }
+
+  .row{ display:flex; gap:64px; align-items:center; }
+  .quote{ font-size:64px; line-height:1.4; font-weight:700; letter-spacing:-.01em; margin:0; }
+  .quote.sm{ font-size:46px; line-height:1.5; font-weight:600; }
+
+  .board{ display:grid; gap:20px; }
+  .board.row4{ grid-template-columns:repeat(4,1fr); }
+  .board.col2{ grid-template-columns:repeat(2,1fr); }
+  .panel{
+    position:relative; background:var(--panel); border:2px solid var(--ink);
+    border-radius:4px; padding:16px 10px; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:10px; box-sizing:border-box;
+  }
+  .panel .pn{ position:absolute; top:8px; left:12px; font-size:35px; color:var(--acc); font-weight:800; }
+  .panel svg{ width:76px; height:76px; color:var(--ink); }
+  .panel .pl{ font-size:35px; line-height:1.3; margin:0; text-align:center; color:var(--ink); }
+
+  .board.mini{ gap:16px; }
+  .board.mini .panel{ padding:6px; gap:0; min-height:96px; }
+  .board.mini .panel svg{ width:44px; height:44px; }
+  .board.mini .panel .pl{ display:none; }
+  .board.mini .panel .pn{ font-size:35px; top:4px; left:10px; }
+  .pg:nth-of-type(6) .main h1.t{ margin-bottom:14px !important; }
+  .pg:nth-of-type(6) .roles{ gap:14px; }
+  .pg:nth-of-type(6) .board.mini .panel{ min-height:80px; }
+
+  .dim .panel{ opacity:.3; transition:opacity .4s ease; }
+  .dim .panel.lit{ opacity:1; background:#fff; }
+
+  .frag-frame{
+    position:absolute; border:2px solid var(--acc); background:rgba(12,107,104,.13);
+    border-radius:2px; pointer-events:none;
+  }
+
+  .stamp{
+    position:absolute; right:8px; top:8px; transform:rotate(-8deg);
+    border:4px solid var(--stamp); color:var(--stamp); background:rgba(237,240,241,.95);
+    font-size:36px; font-weight:900; letter-spacing:.1em; padding:0 10px 2px; line-height:1.25;
+    white-space:nowrap;
+  }
+
+  .roles{ display:flex; flex-direction:column; gap:20px; }
+  .role{ display:grid; grid-template-columns:140px 1fr; gap:24px; align-items:start; }
+  .role .rn{ font-size:35px; font-weight:800; color:var(--acc); letter-spacing:.06em; }
+  .role .rt{ font-size:35px; line-height:1.4; margin:0; font-weight:600; }
+  .role .re{ font-size:35px; line-height:1.4; margin:4px 0 0; color:var(--dim); }
+
+  .cluster{ display:grid; grid-template-columns:auto auto auto; justify-content:start; gap:22px; align-items:center; }
+  .cluster .q1,.cluster .q2,.cluster .q3{
+    position:static; font-size:35px; font-weight:700; line-height:1.4;
+    border:2px solid var(--ink); background:var(--panel); padding:14px 18px;
+    display:flex; align-items:center;
+  }
+  .down{ text-align:center; font-size:40px; color:var(--acc); line-height:1; margin:18px 0 22px; }
+  .q1,.q2,.q3{
+    position:absolute; font-size:35px; font-weight:700; line-height:1.35;
+    border:2px solid var(--ink); background:var(--panel); padding:12px 20px;
+    transition:transform .8s cubic-bezier(.6,.05,.2,1), opacity .7s ease;
+  }
+  .q1{ left:0; top:0; }
+  .q2{ right:0; top:56px; }
+  .q3{ left:40%; bottom:0; }
+
+  .insight{ font-size:70px; line-height:1.35; font-weight:800; letter-spacing:-.01em; margin:0; }
+  .hmw{ font-size:38px; line-height:1.55; margin:0; }
+  .hmw .u{ border-bottom:3px solid var(--acc); }
+
+  .two{ display:grid; grid-template-columns:1fr 1fr; gap:52px; }
+  .k{ font-size:35px; font-weight:700; color:var(--acc); letter-spacing:.05em; margin:0 0 6px; }
+  .v{ font-size:35px; line-height:1.5; margin:0; }
+  .next{ border-top:2px solid var(--ink); padding-top:14px; }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+  <!-- 1 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="tag">01　起點</div>
+      <div class="pno">1 / 7</div>
+    </div>
+
+    <div class="main">
+      <div class="row">
+        <div class="art fragment" data-fragment-index="0">
+          <svg viewBox="0 0 200 240" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="38" y="14" width="124" height="212" rx="12"/>
+            <path d="M38 88h124"/>
+            <path d="M138 40v26"/>
+            <path d="M138 110v54"/>
+            <rect x="56" y="102" width="30" height="16" rx="4"/>
+            <path d="M64 110h14" stroke="#0C6B68" stroke-width="5"/>
+            <path class="cool" d="M170 62c8 12 8 28 0 40" stroke="#0C6B68" stroke-width="5"/>
+            <path class="cool" d="M180 54c12 16 12 38 0 54" stroke="#0C6B68" stroke-width="5"/>
+          </svg>
+        </div>
+        <p class="who fragment" data-fragment-index="1">我是地表最強那間 AI 公司<br>前瞻應用中心的主管。<span class="task">任務是讓更多人第一次用到 AI。</span></p>
+      </div>
+
+      <div class="fragment" data-fragment-index="2" style="margin-top:40px;">
+        <h1 class="hero">我選了<span class="mark">冰箱</span></h1>
+        <p class="why" style="margin-top:28px;">冰箱是家中使用頻率最高的家電，<br>冷氣和音響的<span class="hl">生活黏著度</span>都不及它。</p>
+      </div>
+    </div>
+
+    <div class="ft"><span>I3840 人機互動　W10</span><span>2026.11.30</span></div>
+    <aside class="notes">
+      這一頁 25 秒。順序：先出冰箱，再出身分，最後出選它的理由。
+      為什麼是冰箱：冰箱是家中使用頻率最高的家電；先前評估冷氣與音響，使用頻率與生活黏著度都不及冰箱。
+      出處：材料/I4A61 陳昭妤W7 AI智慧冰箱.txt 第二節；材料/我的自評（W7）.md 第二節。
+    </aside>
+  </section>
+
+  <!-- 2 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="tag">02　去問（第一輪）</div>
+      <div class="pno">2 / 7</div>
+    </div>
+
+    <div class="main">
+      <div class="fragment" data-fragment-index="0">
+        <p class="lbl">我原本以為</p>
+        <p class="quote sm" style="margin-top:12px;">小安需要 AI 幫她記錄食物，<br>因為人工記錄很麻煩、容易記錯。</p>
+      </div>
+
+      <div style="height:2px; background:var(--ink); opacity:.18; margin:44px 0;"></div>
+
+      <div class="fragment" data-fragment-index="1">
+        <p class="lbl">小安說</p>
+        <p class="quote" style="margin-top:16px;">「有了這個比較可以知道什麼過期了，<br>牛奶就不會酸掉了。」</p>
+      </div>
+
+      <p class="fragment" data-fragment-index="2" style="font-size:35px; line-height:1.5; margin:34px 0 0; border-top:2px solid var(--ink); padding-top:18px;">
+        差別：她現在用便利貼記日期，有時會懶得寫；她怕的是<span class="hl">吃到壞掉的東西生病</span>，也覺得每天記很煩。
+      </p>
+    </div>
+
+    <div class="ft"><span>去問　AI 扮的小安</span><span>W7 島上</span></div>
+    <aside class="notes">
+      這一頁 25 秒。順序：先出「我原本以為」，再出小安的原話，最後出差別。
+      我原本以為：小安需要 AI 幫她記錄食物，因為人工記錄很麻煩、容易記錯。出處：材料/I4A61 陳昭妤W7 AI智慧冰箱.txt 第五節；材料/我的自評（W7）.md 第二節。
+      小安的原話出處：材料/I3840 W9 研究員手冊（第三輪） - 副本.txt 第 8 步「小安說的」。
+      差別出處：材料/我的自評（W7）.md 第一節。
+      這一輪沒有把「我原本以為」劃掉，因為小安的話反而肯定了 AI 記錄的價值；差別在她現在用便利貼記，而且她怕的是吃到壞掉的東西生病。
+    </aside>
+  </section>
+
+  <!-- 3 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="tag">03　去問、給他用（第二輪）</div>
+      <div class="pno">3 / 7</div>
+    </div>
+
+    <div class="main">
+      <div class="fragment" data-fragment-index="0" style="position:relative; width:840px; margin:0 auto; border:2px solid var(--ink); background:#fff;">
+        <div role="img" aria-label="我第二輪帶去的四格分鏡"
+             style="width:840px; height:470px; background:url('圖/第3頁-四格分鏡-四格.png') center/100% 100% no-repeat;"></div>
+        <div class="stamp fragment" data-fragment-index="2"
+             style="left:25%; top:74%; right:auto; transform:translate(-50%,-50%) rotate(-8deg); font-size:46px;">推翻</div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:48px; margin-top:26px; align-items:start;">
+        <div class="fragment" data-fragment-index="1">
+          <p class="lbl">同學說</p>
+          <p class="quote" style="font-size:40px; margin-top:12px;">「那你要有 barcode 啊。<br>菜市場買的菜不會有 barcode。」</p>
+        </div>
+
+        <div class="fragment" data-fragment-index="2" style="border-left:2px solid var(--ink); padding-left:28px;">
+          <p style="font-size:35px; line-height:1.5; margin:0;">
+            被推翻的是<span class="mark">第 3 格</span>：<br>
+            我原本以為 AI 自己就知道冰箱裡有什麼。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft"><span>去問、給他用　不是這門課的同學</span><span>W8 四格分鏡</span></div>
+    <aside class="notes">
+      這一頁 25 秒。順序：先出四格分鏡，再出同學那句話，最後在第 3 格蓋上「推翻」。
+      同學的原話出處：材料/I3840 W8 研究員手冊（第二輪） - 副本.txt 第 4 步「叉」，以及第 8 步「這一次跟上一週最大的差別」。
+      被推翻的是第 3 格「AI 做了什麼」：畫上寫「××東西過期了、××東西在這裡」，我把它讀成「AI 自己就知道冰箱裡有什麼」，所以同學這句話推翻的是這個想法。
+      同學的根據：菜市場買的菜沒有條碼，系統無法自動讀取庫存。出處：同檔第 5 步問題三「擋在路上的是」。
+      我自己在第 7 步寫的決定：沒效的是菜市場買的菜如何判斷快過期，下一版要能分辨菜市場買回來的菜。出處：同檔第 7 步問題一。
+    </aside>
+  </section>
+
+  <!-- 4 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="tag">04　給他用（第三輪）</div>
+      <div class="pno">4 / 7</div>
+    </div>
+
+    <div class="main">
+      <div class="row" style="gap:56px; align-items:center;">
+        <div style="position:relative; width:443px; flex:0 0 auto;">
+          <img src="圖/第4頁-那張紙.png" alt="他畫的一天，和我照第二輪的決定改過的四格分鏡"
+               style="width:443px; display:block; border:2px solid var(--ink); background:#fff;">
+          <div class="frag-frame fragment" data-fragment-index="1" style="left:1.0%; top:60.4%; width:48.2%; height:18.6%;"></div>
+          <div class="frag-frame fragment" data-fragment-index="2" style="left:51.0%; top:60.4%; width:48.0%; height:18.6%;"></div>
+          <div class="frag-frame fragment" data-fragment-index="3" style="left:1.0%; top:80.2%; width:48.2%; height:18.6%;"></div>
+          <div class="frag-frame fragment" data-fragment-index="4" style="left:51.0%; top:80.2%; width:48.0%; height:18.6%;"></div>
+        </div>
+
+        <div style="flex:1 1 auto;">
+          <div class="fragment" data-fragment-index="0">
+            <p class="lbl">我替冰箱裡的 AI 說</p>
+            <p style="font-size:35px; line-height:1.5; margin:10px 0 0;">「要找菜。那個肉過期了。」</p>
+          </div>
+
+          <div class="fragment" data-fragment-index="3" style="margin-top:34px;">
+            <p class="lbl">他的第一句</p>
+            <p class="quote" style="font-size:84px; margin-top:6px;">「沒有這種情形。」</p>
+            <p style="font-size:35px; color:var(--dim); margin:14px 0 0;">那一刻，他直接希望我跳下一題。</p>
+          </div>
+
+          <div class="fragment" data-fragment-index="4" style="margin-top:32px; border-top:2px solid var(--ink); padding-top:16px;">
+            <p style="font-size:35px; line-height:1.5; margin:0;">差最多的一列是<span class="hl">食材過期</span>：小安和同學都預設這是痛點，他說「因為我自己一個人住，所以食物不會過期」。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft"><span>給他用　在我家冰箱前面</span><span>W9 那張紙</span></div>
+    <aside class="notes">
+      這一頁 25 秒。順序：先出我替 AI 說的那一句，四格從第 1 格亮到第 4 格；亮到第 3 格「AI 做了什麼」時出他的第一句，最後出差最多的一列。
+      我替 AI 說的出處：材料/I3840 W9 研究員手冊（第三輪） - 副本.txt 第 4 步問題三「AI說：要找菜。那個肉過期了。」
+      他的第一句出處：同檔第 4 步問題三「他說：沒有這種情形。」；他當下的動作「直接希望跳下一題」出自同檔第 4 步問題一「他做了什麼」。
+      差最多的一列出處：同檔第 8 步四欄對照表「食材過期」那一列，真人說的是「因為我自己一個人住，所以食物不會過期」；同檔第 8 步最後一題我寫「小安與同學都預設食材過期是普遍發生的痛點」。
+      補充：演完整段之後，他的第一句話更長：「我是覺得，如果是以前家裡人多、東西塞滿滿的時候，這個有差；但我現在一個人住，東西就那幾樣，好像也用不太到。」（同檔第 4 步問題二）畫面上我放短的這一句，因為它是我說「那個肉過期了」之後他直接回的第一句，那一刻最清楚。
+    </aside>
+  </section>
+
+  <!-- 5 -->
+  <section class="pg">
+    <div class="hd">
+      <div class="tag">05　說清楚、想辦法</div>
+      <div class="pno">5 / 7</div>
+    </div>
+
+    <div class="main">
+      <div class="cluster" style="grid-template-columns:repeat(3,420px); justify-content:space-between;">
+        <div class="q1 fragment" data-fragment-index="0">小安：「牛奶就不會<br>酸掉了。」</div>
+        <div class="q2 fragment" data-fragment-index="1">同學：「菜市場買的菜<br>不會有 barcode。」</div>
+        <div class="q3 fragment" data-fragment-index="2">他：「沒有這種情形。」</div>
+      </div>
+
+      <div class="down fragment" data-fragment-index="3">↓</div>
+
+      <div class="fragment" data-fragment-index="4">
+        <p class="lbl">洞見</p>
+        <p class="insight" style="margin-top:10px;">他其實是一個對冰箱需求比較單純的人，<br>且存放食材數量極少。<br>因為一個人用的冰箱就不會多。</p>
+      </div>
+
+      <div class="fragment" data-fragment-index="5" style="margin-top:26px;">
+        <p class="lbl">我們可以怎麼</p>
+        <p class="hmw" style="margin-top:10px;">我們可以怎麼設計智慧冰箱的輔助功能，讓食材少、需求單純的使用者獲得<span class="u" style="white-space:nowrap;">剛剛好的幫助</span>，而不覺得被打擾？</p>
+      </div>
+    </div>
+
+    <div class="ft"><span>說清楚、想辦法</span><span>三輪放在一起看</span></div>
+    <aside class="notes">
+      這一頁 25 秒。順序：三輪各一句原話依序出現，箭頭，洞見，最後「我們可以怎麼」。
+      三句原話出處：小安在材料/I3840 W9 研究員手冊（第三輪） - 副本.txt 第 8 步四欄對照「小安說的」；同學在材料/I3840 W8 研究員手冊（第二輪） - 副本.txt 第 4 步「叉」；他在同份 W9 手冊第 4 步問題三。
+      洞見出處：W9 手冊第 6 步問題一我寫的「他其實使一個對冰箱需求比較班純的人，且存放食材數量極少。因為一個人用的冰箱就不會多」，原文有兩個錯字，我改成「是」「單純」，意思沒動。
+      「我們可以怎麼」出處：同檔第 6 步問題二我挑的那一句。
+      洞見和「我們可以怎麼」是他 W9 自己寫的判斷，這一頁只是照他寫的放上來。
+    </aside>
+  </section>
+
+  <!-- 6 -->
+  <section class="pg" data-auto-animate>
+    <div class="hd">
+      <div class="tag">06　回頭看</div>
+      <div class="pno">6 / 7</div>
+    </div>
+
+    <div class="main">
+      <h1 class="t" style="margin-bottom:26px;">三輪下來，我會了什麼</h1>
+
+      <div class="roles">
+        <div class="role fragment" data-fragment-index="0">
+          <div class="rn">夢想家</div>
+          <div>
+            <p class="rt">我會從早上 7:30 一直問為什麼，問到他說出「習慣吃」。</p>
+            <p class="re">證據：第三輪第 3 步，指著他畫的早上 7:30 一路問為什麼，最後他說「習慣吃」。</p>
+          </div>
+        </div>
+        <div class="role fragment" data-fragment-index="1">
+          <div class="rn">設計師</div>
+          <div>
+            <p class="rt">我會照一般的生活情境，決定讓冰箱自己判斷沒有條碼的東西可以放到什麼時候。</p>
+            <p class="re">證據：第二輪第 7 步，同學說「菜市場買的菜不會有 barcode」。</p>
+          </div>
+        </div>
+        <div class="role fragment" data-fragment-index="2">
+          <div class="rn">工匠</div>
+          <div>
+            <p class="rt">我能把呼吸燈換成一般冰箱的燈，讓使用者不要以為是冰箱出了問題。</p>
+            <p class="re">證據：第一輪，小安看到呼吸燈問「是有什麼問題嗎？」。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="fragment" data-fragment-index="3" style="margin-top:22px;">
+        <p class="note" style="font-size:35px; margin-bottom:8px;">上一版四格分鏡</p>
+        <div class="board row4 mini">
+          <div class="panel" data-id="p1">
+            <span class="pn">1</span>
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="18" y="6" width="28" height="52" rx="4"/><path d="M18 26h28"/>
+              <path d="M24 32v8"/><path d="M32 36v9"/><circle cx="32" cy="51" r="1.6" fill="currentColor" stroke="none"/>
+            </svg>
+            <p class="pl">他遇到麻煩</p>
+          </div>
+          <div class="panel" data-id="p2">
+            <span class="pn">2</span>
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 32c8-12 16-18 24-18s16 6 24 18c-8 12-16 18-24 18S16 44 8 32z"/><circle cx="32" cy="32" r="6"/>
+            </svg>
+            <p class="pl">AI 注意到了</p>
+          </div>
+          <div class="panel" data-id="p3">
+            <span class="pn">3</span>
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 14h44a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H28L16 54V44h-6a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z"/>
+            </svg>
+            <p class="pl">AI 提供資訊</p>
+          </div>
+          <div class="panel" data-id="p4">
+            <span class="pn">4</span>
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="32" cy="19" r="9"/><path d="M15 56c0-9.4 7.6-17 17-17s17 7.6 17 17"/>
+            </svg>
+            <p class="pl">人怎麼了</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft"><span>回頭看　三輪</span><span>2026.11.30</span></div>
+    <aside class="notes">
+      這一頁 25 秒。三個角色一個一個出場，最後出上一版四格分鏡（下一頁要改的就是這裡的第 3 格）。
+      三句「我會⋯⋯」是同學自己講的，我只把句子順一順：「一班」改成「一般」，其他意思沒動。
+      夢想家證據：材料/I3840 W9 研究員手冊（第三輪） - 副本.txt 第 3 步，7:30 那一點往下一層層問，最後他說「習慣吃」。
+      設計師證據：材料/I3840 W8 研究員手冊（第二輪） - 副本.txt 第 4 步「叉」、第 7 步「沒效的是菜市場買的菜如何判斷快過期」。
+      工匠證據：材料/我的自評（W7）.md 第三節，小安看到呼吸燈問「咦，裡面的燈怎麼突然變成一閃一閃的呼吸燈？是有什麼問題嗎？」。
+      三個證據分別來自第三輪、第二輪、第一輪。
+    </aside>
+  </section>
+
+  <!-- 7 -->
+  <section class="pg" data-auto-animate>
+    <div class="hd">
+      <div class="tag">07　回頭修改</div>
+      <div class="pno">7 / 7</div>
+    </div>
+
+    <div class="main">
+      <h1 class="t" style="margin-bottom:22px;">我改了第 <span class="mark">3</span> 格</h1>
+
+      <div class="board row4" style="gap:20px;">
+        <div class="panel" data-id="p1" style="min-height:176px;">
+          <span class="pn">1</span>
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="18" y="6" width="28" height="52" rx="4"/><path d="M18 26h28"/>
+            <path d="M24 32v8"/><path d="M32 36v9"/><circle cx="32" cy="51" r="1.6" fill="currentColor" stroke="none"/>
+          </svg>
+          <p class="pl">他遇到麻煩</p>
+        </div>
+        <div class="panel" data-id="p2" style="min-height:176px;">
+          <span class="pn">2</span>
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 32c8-12 16-18 24-18s16 6 24 18c-8 12-16 18-24 18S16 44 8 32z"/><circle cx="32" cy="32" r="6"/>
+          </svg>
+          <p class="pl">AI 注意到了</p>
+        </div>
+        <div class="panel" data-id="p3" style="min-height:176px; border-color:var(--acc); border-width:3px; background:#fff;">
+          <span class="pn">3</span>
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="10" y="8" width="24" height="48" rx="4"/><path d="M10 24h24"/>
+            <circle cx="46" cy="44" r="12"/><path d="M46 38v6l4 3"/>
+          </svg>
+          <p class="pl">冰箱自己判斷</p>
+        </div>
+        <div class="panel" data-id="p4" style="min-height:176px;">
+          <span class="pn">4</span>
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="32" cy="19" r="9"/><path d="M15 56c0-9.4 7.6-17 17-17s17 7.6 17 17"/>
+          </svg>
+          <p class="pl">人怎麼了</p>
+        </div>
+      </div>
+
+      <div class="two" style="gap:44px; margin-top:24px;">
+        <div>
+          <p class="k">第 3 格　原本</p>
+          <p class="v">AI 自己知道冰箱裡有什麼，直接跟我說哪個過期了。</p>
+        </div>
+        <div>
+          <p class="k">改成</p>
+          <p class="v">讓冰箱自己判斷沒有條碼的東西可以放到什麼時候。</p>
+        </div>
+      </div>
+
+      <p class="v" style="margin-top:16px;"><span class="k">為什麼</span>　同學說「菜市場買的菜不會有 barcode」。</p>
+
+      <div class="next" style="margin-top:16px; display:flex; gap:18px; align-items:baseline;">
+        <p class="k" style="margin:0; white-space:nowrap;">主管的下一步</p>
+        <p class="v" style="margin:0;">換一種使用者：去找外婆那一類人，食材囤得多、兩台冰箱還放不下。</p>
+      </div>
+    </div>
+
+    <div class="ft"><span>回頭修改　第 3 格</span><span>7 / 7</span></div>
+    <aside class="notes">
+      這一頁 25 秒。翻到這一頁時，四格從上一頁的小圖長大，只有第 3 格變形，其他三格不動。
+      改第 3 格的理由：第二輪第 7 步，同學說「那你要有 barcode 啊。菜市場買的菜不會有 barcode。」，第 3 格「AI 提供資訊」靠的是 AI 自己知道冰箱裡有什麼，沒有條碼就做不到。出處：材料/I3840 W8 研究員手冊（第二輪） - 副本.txt 第 4 步、第 7 步。
+      改成的樣子：同學自己的話是「讓冰箱也可以自己判斷沒有 BARCODE 的商品的保存期限」（第 6 頁設計師那一句）。
+      主管的下一步出處：材料/上台被問的兩題.md 第二題；W9 手冊第 7 步選「換一種使用者」，理由是「一個人用的冰箱裡的東西就不會多」，要去找外婆那一類人。
+    </aside>
+  </section>
+
+</div></div>
+<script src="reveal/dist/reveal.js"></script>
+<script src="reveal/dist/plugin/notes.js"></script>
+<script>
+  Reveal.initialize({
+    width:1600, height:900, margin:0, hash:true,
+    center:false, controls:false, progress:false,
+    transition:'fade', transitionSpeed:'fast',
+    autoAnimateDuration:0.9, autoAnimateEasing:'cubic-bezier(.6,.05,.2,1)',
+    plugins:[RevealNotes]
+  });
+</script>
+</body>
+</html>
